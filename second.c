@@ -19,6 +19,9 @@ int main(void)
         if (command == '0'){
             break;
         }
+        else if (command == '1'){
+            printf("Текущее время: День %d, %d:00\n", current_day, current_hour);
+        }
 
     }
     while (true);
