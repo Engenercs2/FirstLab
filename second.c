@@ -22,9 +22,19 @@ int main(void)
         else if (command == '1'){
             printf("Текущее время: День %d, %d:00\n", current_day, current_hour);
         }
+        else if (command == '2'){
+            int count_of_hours;
+            printf("Сколько времени вы хотите проработать: ");
+            scanf(" %d", &count_of_hours);
+            current_hour += count_of_hours;
 
+            if (current_hour > 24){
+                current_hour = current_hour - 24;
+                current_day += 1;
+            }
+        }
     }
     while (true);
-
+    
     return 0;
 }
