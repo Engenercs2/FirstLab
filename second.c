@@ -51,6 +51,15 @@ int main(void)
 
             inventory[index] = id;
         }
+        else if (command == '5'){
+            int index;
+            printf("Индекс: ");
+            scanf(" %d", &index);
+
+            if (index > 9) printf("Индекс должен быть от 0 до 9!");
+
+            inventory[index] = 0;
+        }
     }
     while (true);
 
