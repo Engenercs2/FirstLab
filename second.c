@@ -33,8 +33,13 @@ int main(void)
                 current_day += 1;
             }
         }
+        else if (command == '3'){
+            for (int i = 0; i < 10; i++){
+                printf("Слот %d: %d\n", i+1, inventory[i]);
+            }
+        }
     }
     while (true);
-    
+
     return 0;
 }
