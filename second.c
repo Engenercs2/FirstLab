@@ -60,6 +60,33 @@ int main(void)
 
             inventory[index] = 0;
         }
+        else if (command == '6'){
+            int id;
+            int old_inventory[10];
+
+            for (int i = 0; i < 10; i++) old_inventory[i] = inventory[i];
+
+            printf("ID: ");
+            scanf(" %d", &id);
+
+            for (int i = 0; i < 10; i++){
+                if (inventory[i] == id){
+                    int first = inventory[0];
+                    inventory[0] = id;
+                    inventory[i] = first;
+                }
+
+                if (i == 9){
+                    printf("Предмета нет в инвентаре.\n");
+                }
+
+            }
+
+            printf("ДО     ПОСЛЕ\n");
+            for (int i = 0; i < 10; i++){
+                printf("%d       %d  \n", old_inventory[i], inventory[i]);
+            }
+        }
     }
     while (true);
 
