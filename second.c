@@ -38,6 +38,19 @@ int main(void)
                 printf("Слот %d: %d\n", i+1, inventory[i]);
             }
         }
+        else if (command == '4'){
+            int index;
+            printf("Индекс: ");
+            scanf(" %d", &index);
+
+            if (index > 9) printf("Индекс должен быть от 0 до 9!");
+
+            int id;
+            printf("ID: ");
+            scanf(" %d", &id);
+
+            inventory[index] = id;
+        }
     }
     while (true);
 
