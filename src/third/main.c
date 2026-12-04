@@ -6,24 +6,12 @@
 #include "place_item_in_the_slot.h"
 #include "discard_item.h"
 #include "lovely_item.h"
+#include "ask_name.h"
 #include "utils.h"
 
 #ifdef _WIN32
 #include <windows.h>
 #endif
-
-void ask_name(){
-    char name[MAX_NAME_LEN];
-    printf("Введаите имя: ");
-
-    if (scanf("%31s", name) != 1) {
-        printf("Ошибка ввода\n");
-        clear_stdin();
-        return;
-    }
-
-    printf("Здравствуй, %s!\n", name);
-}
 
 void start(void){
     int current_day  = INITIAL_DAY;
