@@ -61,31 +61,32 @@ int main(void)
             inventory[index] = 0;
         }
         else if (command == '6'){
-            int id;
-            int old_inventory[10];
-
-            for (int i = 0; i < 10; i++) old_inventory[i] = inventory[i];
-
-            printf("ID: ");
-            scanf(" %d", &id);
+            int counters[10] = {};
 
             for (int i = 0; i < 10; i++){
-                if (inventory[i] == id){
-                    int first = inventory[0];
-                    inventory[0] = id;
-                    inventory[i] = first;
+                int item = inventory[i];
+                int counter = {0};
+
+                for (int j = 0; j < 10; j++){
+                    if (inventory[j] == item && inventory[j] != 0){
+                        counter += 1;
+                    }
                 }
 
-                if (i == 9){
-                    printf("Предмета нет в инвентаре.\n");
+                counters[i] = counter;
+            }
+
+            int max_val = counters[0];
+            int max_idx = 0;
+
+            for (int i = 1; i < 10; ++i) {
+                if (counters[i] > max_val) {
+                    max_val = counters[i];
+                    max_idx = i;
                 }
-
             }
 
-            printf("ДО     ПОСЛЕ\n");
-            for (int i = 0; i < 10; i++){
-                printf("%d       %d  \n", old_inventory[i], inventory[i]);
-            }
+            printf("ID: %d, количество занимаемых слотов: %d\n", inventory[max_idx], max_val);
         }
     }
     while (true);
