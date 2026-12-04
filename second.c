@@ -1,92 +1,145 @@
 #include <stdio.h>
+#include <stdbool.h>
 #include <windows.h>
 
-int main(void)
-{   
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);  
+#define INVENTORY_SIZE   10
+#define HOURS_PER_DAY    24
+#define INITIAL_DAY      1
+#define INITIAL_HOUR     8
 
-    int current_day = {1};
-    int current_hour = {8};
-    int inventory[10] = {};
+static void clear_stdin(void)
+{
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF)
+        ;
+}
+
+int main(void)
+{
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+
+    int current_day  = INITIAL_DAY;
+    int current_hour = INITIAL_HOUR;
+    int inventory[INVENTORY_SIZE] = {0};
 
     do
     {
         char command;
         printf("Команда: ");
-        scanf(" %c", &command);
         
-        if (command == '0'){
+        if (scanf(" %c", &command) != 1)
             break;
-        }
-        else if (command == '1'){
-            printf("Текущее время: День %d, %d:00\n", current_day, current_hour);
-        }
-        else if (command == '2'){
-            int count_of_hours;
-            printf("Сколько времени вы хотите проработать: ");
-            scanf(" %d", &count_of_hours);
-            current_hour += count_of_hours;
 
-            if (current_hour > 24){
-                current_hour = current_hour - 24;
-                current_day += 1;
+        switch (command)
+        {
+            case '0':
+                return 0;
+
+            case '1':
+                printf("Текущее время: День %d, %d:00\n",
+                       current_day, current_hour);
+                break;
+
+            case '2':
+            {
+                int count_of_hours;
+                printf("Сколько времени вы хотите проработать: ");
+                if (scanf("%d", &count_of_hours) != 1 || count_of_hours < 0)
+                {
+                    printf("Некорректное количество часов\n");
+                    clear_stdin();
+                    break;
+                }
+
+                current_hour += count_of_hours;
+                current_day  += current_hour / HOURS_PER_DAY;
+                current_hour  = current_hour % HOURS_PER_DAY;
+                break;
             }
-        }
-        else if (command == '3'){
-            for (int i = 0; i < 10; i++){
-                printf("Слот %d: %d\n", i+1, inventory[i]);
+
+            case '3':
+                for (int i = 0; i < INVENTORY_SIZE; i++)
+                    printf("Слот %d: %d\n", i + 1, inventory[i]);
+                break;
+
+            case '4':
+            {
+                int index;
+                printf("Индекс: ");
+                if (scanf("%d", &index) != 1
+                    || index < 0 || index >= INVENTORY_SIZE)
+                {
+                    printf("Индекс должен быть от 0 до %d!\n",
+                           INVENTORY_SIZE - 1);
+                    clear_stdin();
+                    break;
+                }
+
+                int id;
+                printf("ID: ");
+                if (scanf("%d", &id) != 1)
+                {
+                    printf("Ошибка ввода\n");
+                    clear_stdin();
+                    break;
+                }
+
+                inventory[index] = id;
+                break;
             }
-        }
-        else if (command == '4'){
-            int index;
-            printf("Индекс: ");
-            scanf(" %d", &index);
 
-            if (index > 9) printf("Индекс должен быть от 0 до 9!");
+            case '5':
+            {
+                int index;
+                printf("Индекс: ");
+                if (scanf("%d", &index) != 1
+                    || index < 0 || index >= INVENTORY_SIZE)
+                {
+                    printf("Индекс должен быть от 0 до %d!\n",
+                           INVENTORY_SIZE - 1);
+                    clear_stdin();
+                    break;
+                }
 
-            int id;
-            printf("ID: ");
-            scanf(" %d", &id);
+                inventory[index] = 0;
+                break;
+            }
 
-            inventory[index] = id;
-        }
-        else if (command == '5'){
-            int index;
-            printf("Индекс: ");
-            scanf(" %d", &index);
+            case '6':
+            {
+                int counters[INVENTORY_SIZE] = {0};
 
-            if (index > 9) printf("Индекс должен быть от 0 до 9!");
+                for (int i = 0; i < INVENTORY_SIZE; i++) {
+                    int item = inventory[i];
+                    int counter = 0;
 
-            inventory[index] = 0;
-        }
-        else if (command == '6'){
-            int counters[10] = {};
+                    for (int j = 0; j < INVENTORY_SIZE; j++) {
+                        if (inventory[j] == item && inventory[j] != 0)
+                            counter += 1;
+                    }
 
-            for (int i = 0; i < 10; i++){
-                int item = inventory[i];
-                int counter = {0};
+                    counters[i] = counter;
+                }
 
-                for (int j = 0; j < 10; j++){
-                    if (inventory[j] == item && inventory[j] != 0){
-                        counter += 1;
+                int max_val = counters[0];
+                int max_idx = 0;
+
+                for (int i = 1; i < INVENTORY_SIZE; ++i) {
+                    if (counters[i] > max_val) {
+                        max_val = counters[i];
+                        max_idx = i;
                     }
                 }
 
-                counters[i] = counter;
+                printf("ID: %d, количество занимаемых слотов: %d\n",
+                    inventory[max_idx], max_val);
+                break;
             }
 
-            int max_val = counters[0];
-            int max_idx = 0;
-
-            for (int i = 1; i < 10; ++i) {
-                if (counters[i] > max_val) {
-                    max_val = counters[i];
-                    max_idx = i;
-                }
-            }
-
-            printf("ID: %d, количество занимаемых слотов: %d\n", inventory[max_idx], max_val);
+            default:
+                printf("Неизвестная команда: '%c'\n", command);
+                break;
         }
     }
     while (true);
